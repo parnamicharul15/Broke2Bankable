@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy-base: #081120;
+  --color-navy-surface: #0f1f3a;
+  --color-navy-elevated: #14284a;
+  --color-navy-border: #233b63;
+  --color-sapphire: #38bdf8;
+  --color-marigold: #f59e0b;
+  --color-ink: #f8fafc;
+  --color-ink-muted: #94a3b8;
+
+  --font-display: "Bricolage Grotesque", "Noto Sans Devanagari", "Noto Sans Tamil",
+    "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", "Noto Sans Tamil",
+    "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    background-color: #081120;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Deep Midnight Navy Aesthetic Backdrop with Sapphire & Indigo Aurora + Subtle Grid */
+.b2b-canvas-bg {
+  position: relative;
+  background-color: #081120;
+  background-image:
+    radial-gradient(ellipse 72% 50% at 14% -8%, rgba(37, 99, 235, 0.28), rgba(8, 17, 32, 0) 68%),
+    radial-gradient(ellipse 58% 46% at 88% 8%, rgba(56, 189, 248, 0.16), rgba(8, 17, 32, 0) 64%),
+    radial-gradient(ellipse 60% 42% at 52% 108%, rgba(99, 102, 241, 0.16), rgba(8, 17, 32, 0) 66%),
+    radial-gradient(rgba(148, 197, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, #091326 0%, #0b1830 52%, #060e1c 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(96, 165, 250, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.48);
+}
+
+@keyframes gentleEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes botFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes botBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes typingBounce {
+  0%,
+  60%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translate3d(0, -4px, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes botPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-enter {
+  animation: gentleEnter 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-bot-float {
+  animation: botFloat 3.6s ease-in-out infinite;
+}
+
+.animate-bot-eye {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: botBlink 4.8s ease-in-out infinite;
+}
+
+.animate-typing-dot {
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+
+.animate-bot-panel {
+  animation: botPanelIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-bot-float,
+  .animate-bot-eye,
+  .animate-typing-dot,
+  .animate-bot-panel {
+    animation: none !important;
+  }
+}
+
+/* Dedicated A4 campus poster print styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0b1930 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-poster {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: #f8fafc !important;
+    z-index: 9999 !important;
+    padding: 28px !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}

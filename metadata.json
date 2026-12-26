@@ -1,0 +1,6 @@
+{
+  "name": "Broke2Bankable",
+  "description": "Personal finance and wealth-building companion with interactive ambient effects and a proactive AI financial coach that reaches out first.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
